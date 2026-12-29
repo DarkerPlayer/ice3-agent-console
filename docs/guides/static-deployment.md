@@ -36,7 +36,7 @@ https://ice-3d.github.io/ice3-agent-console/
 
 仓库使用 [Deploy demo to Pages](../../.github/workflows/deploy-pages.yml) 在 `main`
 更新后自动构建并发布。Workflow 只检出 Agent Console，并从 npm registry 安装锁定
-版本的公开 `ice3` package；当前锁文件使用 `ice3@0.2.4`。虚构污水处理厂 Runtime Asset
+版本的公开 `ice3` package；当前锁文件使用 `ice3@0.2.5`。虚构污水处理厂 Runtime Asset
 已包含在本仓库中。
 
 发布流程：
