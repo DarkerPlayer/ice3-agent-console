@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures.js';
 
 async function yellowPixelCount(page: import('@playwright/test').Page, tag: string) {
   return page.evaluate(async target => {
