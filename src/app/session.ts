@@ -1,3 +1,5 @@
+import { resolveNavigation } from '../../shared/equipment-query.js';
+import { matchScenario } from '../../shared/scenarios.js';
 import type { CameraView, EquipmentSummary, SceneCommand } from '../../shared/scene.js';
 import type { Effect, ThreadState } from '../protocol/reducer.js';
 import { initialState, reduceThread } from '../protocol/reducer.js';
@@ -172,11 +174,11 @@ export function createSession(options: SessionOptions): AgentConsoleSession {
     });
   };
 
-  async function processEffect(effect: Effect, signal: AbortSignal): Promise<void> {
+  async function processEffect(effect: Effect, signal: AbortSignal, tour: boolean): Promise<void> {
     if (effect.type !== 'execute-tool' || signal.aborted) return;
     const command = commandForTool(effect.name, effect.args);
     if (!command) throw new Error(`不支持的场景参数：${effect.name}`);
-    const result = await scene.execute(command, signal);
+    const result = await scene.execute(command, signal, tour ? 'tour' : 'direct');
     if (signal.aborted) return;
     local({
       type: '@local/tool-result',
@@ -281,6 +283,11 @@ export function createSession(options: SessionOptions): AgentConsoleSession {
     try {
       const catalog = scene.records().map(describe);
       const request = buildRequest(currentRun, catalog, opening, scenarioId);
+      const scenario = matchScenario(trimmed);
+      // A unique equipment name can include a tour keyword (e.g. 鼓风机 1).
+      const tour = opening || !!scenarioId || (!!scenario && (
+        scenario.prompt === trimmed || resolveNavigation(trimmed, catalog)?.kind !== 'focus'
+      ));
       const stream = transport(request, {
         onEvent(event) {
           if (signal.aborted || finished) return;
@@ -293,7 +300,7 @@ export function createSession(options: SessionOptions): AgentConsoleSession {
             return;
           }
           for (const effect of reduction.effects) {
-            queue = queue.then(() => processEffect(effect, signal)).catch(fail);
+            queue = queue.then(() => processEffect(effect, signal, tour)).catch(fail);
           }
         },
         onError: fail,
