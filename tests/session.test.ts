@@ -65,13 +65,8 @@ class FakeScene implements SceneController {
 }
 
 class FakeView implements SessionView {
-  readonly messages: string[] = [];
   readonly busyStates: boolean[] = [];
   readonly equipment: Array<unknown> = [];
-
-  appendUserMessage(text: string): void {
-    this.messages.push(text);
-  }
 
   render(): void {}
 

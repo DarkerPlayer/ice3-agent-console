@@ -9,11 +9,12 @@ test('renders streamed assistant text and user messages', () => {
   const panel = new ChatPanel(
     dom.window.document.querySelector('main') as unknown as HTMLElement,
   );
-  panel.appendUserMessage('定位二沉池');
   const state = {
     ...initialState('thread-1'),
     status: 'running' as const,
     items: [{
+      kind: 'text' as const, id: 'u-1', role: 'user', text: '定位二沉池', done: true,
+    }, {
       kind: 'text' as const,
       id: 'assistant-1',
       role: 'assistant',

@@ -33,7 +33,7 @@ export interface ScenePort {
 }
 
 export interface SceneController extends ScenePort {
-  execute(command: SceneCommand): Promise<SceneCommandResult>;
+  execute(command: SceneCommand, signal?: AbortSignal): Promise<SceneCommandResult>;
   onSelection(listener: (ids: readonly string[]) => void): () => void;
   onUserCameraIntent(listener: () => void): () => void;
   whenReady(): Promise<void>;
