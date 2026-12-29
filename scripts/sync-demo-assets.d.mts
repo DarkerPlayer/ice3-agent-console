@@ -31,6 +31,10 @@ export type DemoAssetExport = {
   readonly bundleDigest: string;
 };
 
+export declare function normalizeExportManifest<
+  T extends Readonly<Record<string, unknown>>,
+>(manifest: T): Omit<T, 'outputDir'> & { readonly outputDir: string };
+
 export declare function compareAssetExports(
   committed: DemoAssetExport,
   latest: DemoAssetExport,
