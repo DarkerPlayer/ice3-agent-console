@@ -132,7 +132,7 @@ URL 参数：`?demo=1|0` 切换本地/服务端传输，`?autoplay=1|0` 控制�
 
 **必须遵守**
 
-1. 当前依赖 npm 上已发布的 `ice3@0.2.4`，且由
+1. 当前依赖 npm 上已发布的 `ice3@0.2.5`，且由
    `tests/package-version.test.ts` 钉住准确版本和 registry tarball。升级引擎必须先发布新
    Engine 版本，再修改 `package.json`、该测试并运行 `npm install` 更新 lock；不能把本地
    tarball 或 sibling workspace 写进 lock。
