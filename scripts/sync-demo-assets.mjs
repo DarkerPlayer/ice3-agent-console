@@ -22,6 +22,7 @@ import {
   rename,
   rm,
   stat,
+  writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -30,12 +31,20 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const assetRoot = join(repoRoot, 'public/assets/wastewater-plant');
 const tiledRoot = join(assetRoot, 'tiled');
+const portableExportOutputDir = 'public/assets/wastewater-plant/tiled';
 
 /** 演示 Asset 的固定身份。改了它，控制台的设备清单和剧本都会对不上。 */
 export const DEMO_ASSET_ID = 'ice3-virtual-wwtp';
 
 /** Studio 工程目录，可用 `--project` 覆盖。 */
 export const DEFAULT_STUDIO_PROJECT = resolve(repoRoot, '../ice3-studio/projects/wastewater-plant');
+
+export function normalizeExportManifest(manifest) {
+  return {
+    ...manifest,
+    outputDir: portableExportOutputDir,
+  };
+}
 
 export function compareAssetExports(committed, latest) {
   const errors = [];
@@ -209,6 +218,10 @@ async function syncAssets({ studioCli, project, assetId }) {
       : '';
     throw new Error(`studio-cli export failed (${result.status})\n${output}${hint}`);
   }
+
+  const exportPath = join(staging, 'export.json');
+  const exportManifest = normalizeExportManifest(await readJson(exportPath));
+  await writeFile(exportPath, `${JSON.stringify(exportManifest, null, 2)}\n`);
 
   // 先摘掉旧的、再用 rename 换上新目录：中途失败时不会留下"一半新一半旧"的资产。
   const backup = join(repoRoot, '.asset-previous');

@@ -7,6 +7,7 @@ import {
   checkDemoAssets,
   compareAssetExports,
   DEMO_ASSET_ID,
+  normalizeExportManifest,
 } from '../scripts/sync-demo-assets.mjs';
 
 /**
@@ -94,6 +95,19 @@ test('flags a committed export that is older than the Studio project', () => {
     'committed export bundleDigest is stale; run assets:sync',
   ]);
   expect(compareAssetExports(latest, latest)).toEqual([]);
+});
+
+test('stores a portable output directory in committed export metadata', () => {
+  const exported = {
+    revision: 1,
+    outputDir: '/private/tmp/ice3-demo-assets-123',
+  };
+
+  expect(normalizeExportManifest(exported)).toEqual({
+    revision: 1,
+    outputDir: 'public/assets/wastewater-plant/tiled',
+  });
+  expect(exported.outputDir).toBe('/private/tmp/ice3-demo-assets-123');
 });
 
 /** 最小 GLB：只有 JSON chunk，够校验逻辑读材质。 */

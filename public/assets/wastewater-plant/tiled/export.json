@@ -3,11 +3,11 @@
   "schemaVersion": "1.0",
   "revision": 1,
   "profile": "agent-console-v1",
-  "sourceDigest": "8ae6687ca809dedde716e0334222e6074dc2f33fdd802ad9eac85325be14c1c1",
+  "sourceDigest": "5928f3b6d89ab6231dc124e7178309fbcf773db966d8eca38fedd255ffc20060",
   "tilesetDigest": "d6a57ef8f52caab8229046bbc4a9f18dcbf003465c85888eb2bc9fe5735446ec",
   "bindingsDigest": "7cf2280f374f803a1f0654615bc28aa300e23d87fb62e0fddaee1ea226ab0358",
-  "bundleDigest": "66a74585958d4412c526e6331119dc7b733717a66055b1fce57e5a1c099f803f",
-  "outputDir": "/Users/felix/Windows-E-workspace/felix/ice3/ice3-agent-console/.asset-staging-80494",
+  "bundleDigest": "1493055a48932b654b7333903cba312c85b0bc75b800757613cd75f7f791eddb",
+  "outputDir": "public/assets/wastewater-plant/tiled",
   "files": [
     {
       "path": "bindings.json",
@@ -17,7 +17,7 @@
     {
       "path": "coarse/group-root-0-chunk-0.glb",
       "byteLength": 3635056,
-      "digest": "7c82e04d42389fc4fe826f4f193fd1940c12e012b521b054c5c573c3b67e08f1"
+      "digest": "59aafce0546dcc8bddf473e460452249570d0bcb297690b7d7c68680ec80d919"
     },
     {
       "path": "coarse/group-root-0-chunk-1.glb",
@@ -32,7 +32,7 @@
     {
       "path": "coarse/group-root-chunk-0-chunk-0.glb",
       "byteLength": 3400304,
-      "digest": "5bce8923f58a9e0b8e0721157412340f3fbc8529bd70e503952541c630b8dca9"
+      "digest": "aa392bcddf20d5b2edebee073f7d2cf2d83da07379a477d5581a1d4618edd9a1"
     },
     {
       "path": "coarse/group-root-chunk-0-chunk-1.glb",
@@ -122,7 +122,7 @@
     {
       "path": "parts/part-000.glb",
       "byteLength": 7553828,
-      "digest": "79c9c7c9c9b6aac5f93557e06073452d714d5d22f54e4846ff210d120c1abf7e"
+      "digest": "e7298a9a0f9e1a714c82655ba7db4808a79b0122cdaa97594e9792012936c175"
     },
     {
       "path": "parts/part-001.glb",
