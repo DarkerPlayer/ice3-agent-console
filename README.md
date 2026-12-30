@@ -8,7 +8,7 @@
 
 [![在线演示](https://img.shields.io/badge/demo-live-2ea44f)](https://ice-3d.github.io/ice3-agent-console/)
 
-**一句话：让 Agent 用几个小而严格的工具，操作一座真实规模的工业 3D 厂区。**
+**一句话：让 Agent 用几个小而严格的工具，操作一座真实规模的工业 3D 厂区。。**
 
 左边是 3D 场景，右边是对话。你说"把二次沉淀池的刮泥机拉近看看"，Agent 调用
 `focus_equipment`，相机飞过去、设备高亮、信息面板打开；场景在对话和状态更新时始终保持挂载，
